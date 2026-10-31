@@ -19,6 +19,8 @@ test('a turn adds energy, water and CO2 to the pane', async ($, on) => {
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('turn.complete', (_, e) => ({ text: e.answer, usage: e.usage }))
+  on('store.get', () => ({ value: undefined }))
+  on('store.set', () => ({ value: undefined }))
 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   // A typical agentic Opus turn: ~10 requests over an 80k-token chat.
@@ -42,8 +44,9 @@ test('a turn adds energy, water and CO2 to the pane', async ($, on) => {
     // (2000 + 25000 + 80000 + 25000) / 1000 * 0.06 * 1.67 * 1.2 ≈ 15.9 Wh
     expect((await ui.find({ type: 'Text', text: /Energy/ }))?.text).toContain('16 Wh')
     expect((await ui.find({ type: 'Text', text: /Water/ }))?.text).toContain('65 mL')
-    expect((await ui.find({ type: 'Text', text: /LED bulb/ }))?.text).toContain('1.6 hours')
-    expect((await ui.find({ type: 'Text', text: /glass/ }))?.text).toContain('13% of a 0.5 L glass')
+    // 15.9 Wh / 900 W ≈ 63 s; 65 mL / 0.05 mL ≈ 1,301 tears
+    expect((await ui.find({ type: 'Text', text: /vacuum/ }))?.text).toContain('1.1 minutes')
+    expect((await ui.find({ type: 'Text', text: /tears/ }))?.text).toContain('1,301 human tears')
     expect((await ui.find({ type: 'Text', text: /cow/ }))?.text).toContain('1.1 minutes')
     await ui.unmount()
   }
@@ -54,6 +57,8 @@ test('big totals switch to bigger comparisons', async ($, on) => {
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('turn.complete', (_, e) => ({ text: e.answer, usage: e.usage }))
+  on('store.get', () => ({ value: undefined }))
+  on('store.set', () => ({ value: undefined }))
 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   await $.turn.complete({
@@ -73,8 +78,8 @@ test('big totals switch to bigger comparisons', async ($, on) => {
 
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
   // 20M output tokens ≈ 12 kWh, ≈ 49 L water, ≈ 4.4 kg CO₂
-  expect((await ui.find({ type: 'Text', text: /household/ }))?.text).toContain('1.5 days')
-  expect((await ui.find({ type: 'Text', text: /glasses/ }))?.text).toContain('99 glasses')
+  expect((await ui.find({ type: 'Text', text: /vacuum/ }))?.text).toContain('13 hours')
+  expect((await ui.find({ type: 'Text', text: /tears/ }))?.text).toContain('985,968 human tears')
   expect((await ui.find({ type: 'Text', text: /cow/ }))?.text).toContain('14 hours')
   await ui.unmount()
 })

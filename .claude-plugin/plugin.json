@@ -1,6 +1,6 @@
 {
   "name": "true-price",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Estimates the energy, water and CO2 behind each Claude conversation",
   "types": "./types/index.d.ts",
   "license": "MIT",

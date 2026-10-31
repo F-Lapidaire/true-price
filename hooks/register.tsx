@@ -86,9 +86,10 @@ function tokens(n: number): string {
 
 // ── Everyday comparisons, each switching to a bigger unit as the number grows ──
 
-const LED_W = 10
-const HOUSEHOLD_WH_PER_DAY = 8000
-const GLASS_ML = 500
+// A typical household vacuum cleaner (EU models are capped at 900 W).
+const VACUUM_W = 900
+// One human teardrop is about 0.05 mL.
+const TEAR_ML = 0.05
 const BATHTUB_ML = 150_000
 const GARDEN_POOL_ML = 50_000_000
 const OLYMPIC_POOL_ML = 2_500_000_000
@@ -108,19 +109,19 @@ function duration(minutes: number): string {
 }
 
 function energyContext(wh: number): string {
-  const bulbHours = wh / LED_W
-  if (bulbHours <= 24) return `💡 one ${LED_W} W LED bulb on for ${duration(bulbHours * 60)}`
-  if (wh < HOUSEHOLD_WH_PER_DAY) return `💡 ${num(bulbHours / 5)} LED bulbs lit for a whole evening (5 h)`
-  return `🏠 a household's electricity for ${duration((wh / HOUSEHOLD_WH_PER_DAY) * 1440)}`
+  const minutes = (wh / VACUUM_W) * 60
+  return minutes < 60 * 24
+    ? `🧹 vacuum cleaning for ${duration(minutes)}`
+    : `🧹 vacuum cleaning non-stop for ${duration(minutes)}`
 }
 
 function waterContext(wh: number): string {
   const ml = wh * (ML_WATER_ONSITE_PER_WH + ML_WATER_POWER_PER_WH)
-  if (ml < GLASS_ML) return `🥛 ${Math.max(1, Math.round((ml / GLASS_ML) * 100))}% of a 0.5 L glass of water`
-  if (ml < BATHTUB_ML) return `🥛 ${num(ml / GLASS_ML)} glasses of water (0.5 L)`
-  if (ml < GARDEN_POOL_ML) return `🛁 ${num(ml / BATHTUB_ML)} full bathtubs`
-  if (ml < OLYMPIC_POOL_ML) return `🏊 ${num(ml / GARDEN_POOL_ML)} garden swimming pools`
-  return `🏟️ ${num(ml / OLYMPIC_POOL_ML)} Olympic swimming pools`
+  const tears = Math.max(1, Math.round(ml / TEAR_ML))
+  if (ml < BATHTUB_ML) return `😢 ${tears.toLocaleString('en')} human ${tears === 1 ? 'tear' : 'tears'}`
+  if (ml < GARDEN_POOL_ML) return `😭 ${num(ml / BATHTUB_ML)} bathtubs full of tears`
+  if (ml < OLYMPIC_POOL_ML) return `😭 ${num(ml / GARDEN_POOL_ML)} garden pools full of tears`
+  return `😭 ${num(ml / OLYMPIC_POOL_ML)} Olympic pools full of tears`
 }
 
 function co2Context(wh: number): string {

@@ -7,8 +7,8 @@ The true price of your questions to Claude: a Claude Code mod that estimates the
   `🌍 This chat ≈ 16 Wh · 65 mL water · 6 g CO₂`
 - A **True price** side pane with this conversation, the last answer, and your
   all-time total, each with a comparison that grows with the number:
-  - ⚡ one LED bulb for minutes or hours → bulbs for an evening → days of a household's electricity
-  - 💧 part of a 0.5 L glass → glasses → bathtubs → garden pools → Olympic pools
+  - 🧹 seconds, minutes, hours or days of vacuum cleaning
+  - 😢 human tears → bathtubs, garden pools and Olympic pools full of tears
   - 🐄 one cow farting and burping for minutes → hours → days → cows for a whole year
 - `/true-price` opens the pane and prints the figures.
 
@@ -43,6 +43,8 @@ compute (writing ≈ 5× reading, re-reading cached chat ≈ 0.1×), by model si
 | Energy | 0.06 Wh per 1,000 fresh input tokens on a Sonnet-class model |
 | Water | ≈ 4.1 mL per Wh (cooling on site + water used to generate the power) |
 | CO₂ | 0.37 g per Wh (average US grid) |
+| Vacuum cleaner | 900 W |
+| Tear | 0.05 mL |
 | Cow | ≈ 7.5 kg CO₂-equivalent of methane a day |
 
 Anthropic does not publish energy per token, so these come from public estimates

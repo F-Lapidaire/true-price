@@ -1,0 +1,10 @@
+{
+  "name": "true-price",
+  "version": "0.1.0",
+  "description": "Estimates the energy, water and CO2 behind each Claude conversation",
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "author": {
+    "name": "Fides Lapidaire"
+  }
+}

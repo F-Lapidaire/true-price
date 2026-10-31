@@ -1,0 +1,5 @@
+{
+  "name": "true-price",
+  "owner": { "name": "Fides Lapidaire" },
+  "plugins": [{ "name": "true-price", "source": "./" }]
+}

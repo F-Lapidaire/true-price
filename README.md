@@ -20,17 +20,17 @@ regular claude.ai chats.
 In a Claude Code terminal session:
 
 ```
-/plugin install true-price --marketplace OWNER/true-price
+/plugin install true-price --marketplace F-Lapidaire/true-price
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install true-price --marketplace OWNER/true-price
+claude plugin install true-price --marketplace F-Lapidaire/true-price
 ```
 
 In the Claude desktop app: click **+** next to the prompt box → **Plugins** →
-**Add marketplace** with `OWNER/true-price`, then **Add plugin**.
+**Add marketplace** with `F-Lapidaire/true-price`, then **Add plugin**.
 
 ## How it estimates
 
